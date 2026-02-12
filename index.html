@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise ❤️</title>
+
+<!-- Fancy Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:Arial;
+text-align:center;
+color:white;
+}
+
+/* Pages */
+.page{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+.show{
+display:flex;
+}
+
+/* Magical hearts animation */
+.heart{
+position:absolute;
+color:red;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* Roses floating */
+.rose{
+position:absolute;
+font-size:24px;
+animation:float 8s linear infinite;
+}
+
+/* Buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:white;
+color:#ff4d6d;
+font-size:18px;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Fancy last page text */
+.fancy{
+font-family:'Dancing Script',cursive;
+font-size:50px;
+}
+
+.small{
+font-size:22px;
+margin-top:15px;
+}
+
+img{
+max-width:300px;
+border-radius:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page show" id="page1">
+
+<h1>Would You Be My Valentine? ❤️</h1>
+
+<!-- Dancing Teddy Bear -->
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<button onclick="nextPage(2)">Next</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+<h2>✨ You are someone truly special ✨</h2>
+
+<img src="
+
+">
+
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+
+<!-- PAGE 3 (FINAL PAGE) -->
+<div class="page" id="page3">
+
+<div class="fancy">❤️ Sameehah ❤️</div>
+
+<div class="small">
+
+I’m honestly so grateful that I met you.  
+Meeting you felt like something straight out of magic —  
+like the world suddenly got softer, brighter, and better.  
+You make moments feel special without even trying,  
+and every conversation with you feels like something I never want to end.
+
+You’re genuinely amazing, beautiful in ways words barely explain,  
+and I’m lucky — like REALLY lucky — that our paths crossed ❤️
+
+</div>
+
+</div>
+
+
+<script>
+
+/* Page switch */
+function nextPage(num){
+
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+
+document.getElementById("page"+num).classList.add('show');
+
+}
+
+/* Magical floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},300);
+
+/* Roses animation */
+setInterval(()=>{
+let rose=document.createElement("div");
+rose.className="rose";
+rose.innerHTML="🌹";
+rose.style.left=Math.random()*100+"vw";
+document.body.appendChild(rose);
+
+setTimeout(()=>rose.remove(),8000);
+
+},800);
+
+</script>
+
+</body>
+</html>
